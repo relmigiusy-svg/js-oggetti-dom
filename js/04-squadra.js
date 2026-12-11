@@ -19,3 +19,40 @@ const squadraPallavolo = [
 */
 
 // # Il tuo codice
+
+//Scrivi la funzione creaCardGiocatrice(giocatrice): prende una giocatrice, 
+// la scompone con il destructuring e restituisce il testo HTML della sua card, fatto così 
+
+function creaCardGiocatrice(giocatrice) {
+  const { nome, ruolo, numero } = giocatrice;
+  return `<article class="card-giocatrice">
+  <span class="numero-maglia">${numero}</span>
+  <h2>${nome}</h2>
+  <p>${ruolo}</p>
+</article>
+ `;
+}
+
+//Scrivi la funzione mostraSquadra(). Mette nel section #contenitore-squadra le card di tutte le giocatrici, 
+// con una sola scrittura alla fine, e scrive Giocatrici: 6 nel paragrafo #conteggio-squadra. 
+// Il numero lo conta JavaScript.
+
+//ora mi trovo con il get element le i due ID dell'HTML
+const contenitoreSquadra = document.getElementById("contenitore-squadra");
+const conteggioSquadra = document.getElementById("conteggio-squadra")
+
+function mostraSquadra() {
+  let cardGiocatrice = " "; // creo una variabile vuota dove all'interno vado a mettere
+  squadraPallavolo.forEach((giocatrice) => {
+    cardGiocatrice += creaCardGiocatrice(giocatrice)
+  })
+
+  //devo aggiungerlo nel conteggio squadra
+  contenitoreSquadra.innerHTML = cardGiocatrice;
+
+  // lo devo aggiungere nel paragrafo quini sarà un inner text
+  conteggioSquadra.innerText = `Giocatrici: ${squadraPallavolo.length}`
+}
+
+// si mette questo per visualizzare
+mostraSquadra();
